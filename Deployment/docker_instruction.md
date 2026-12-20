@@ -1,157 +1,71 @@
-# 🐳 Docker Deploy (Build • Train • Serve • Predict)
+# Docker guide
 
-Run the COLREG Sound Signal Classifier entirely via Docker.
+Run every command from the project root. In Windows PowerShell, put each command on one line without the `\`, and use `${PWD}` instead of `$(pwd)`.
 
-## Prerequisites
-
-Required directory structure:
-```
-audio/        # horn wav sources
-models/       # trained models saved here
-dataset/      # optional synthetic data
-src/
-web/
-Deployment/
-```
-
----
-
-## Build Image
-
-From project root:
+## Build the image
 
 ```bash
 docker build -t colreg-classifier -f Deployment/Dockerfile .
 ```
 
----
+The image is based on PyTorch with CUDA, so expect a download of several GB.
 
-## Train Model
+## Run the web app
 
-Generates synthetic data, trains CNN+GRU, saves best model.
-
-### Linux/macOS
+Download the trained model first, as shown in the [README](../README.md#try-it). Then:
 
 ```bash
-docker run --rm \
-  -v "$(pwd)/audio:/app/audio" \
+docker run --rm -p 5000:5000 -p 8000:8000 \
   -v "$(pwd)/models:/app/models" \
-  -v "$(pwd)/dataset:/app/dataset" \
-  colreg-classifier
+  colreg-classifier ./start_web.sh
 ```
 
-### Windows PowerShell
+Open http://localhost:8000. The page calls the API on port 5000, so keep that port as it is.
 
-```powershell
-docker run --rm `
-  -v "${PWD}/audio:/app/audio" `
-  -v "${PWD}/models:/app/models" `
-  -v "${PWD}/dataset:/app/dataset" `
-  colreg-classifier
-```
-
-### Enable GPU
-
-Add the following flag to enable GPU support:
-
-```bash
---gpus all
-```
-
-Model will be saved to:
-```
-models/colreg_classifier_best.pth
-```
-
----
-
-## Run API + Web UI
-
-### Linux/macOS
-
-```bash
-docker run --rm \
-  -p 5000:5000 \
-  -p 8000:8000 \
-  -v "$(pwd)/audio:/app/audio" \
-  -v "$(pwd)/models:/app/models" \
-  -v "$(pwd)/dataset:/app/dataset" \
-  colreg-classifier \
-  ./start_web.sh
-```
-
-### Windows PowerShell
-
-```powershell
-docker run --rm `
-  -p 5000:5000 `
-  -p 8000:8000 `
-  -v "${PWD}/audio:/app/audio" `
-  -v "${PWD}/models:/app/models" `
-  -v "${PWD}/dataset:/app/dataset" `
-  colreg-classifier `
-  ./start_web.sh
-```
-
-### Access the Services
-
-- **API** → http://localhost:5000
-- **UI** → http://localhost:8000
-
----
-
-## Predict Single File
-
-Required files:
-- `models/colreg_classifier_best.pth`
-- `input_to_predict_COLREG/recording.wav`
+## Classify files in the terminal
 
 ```bash
 docker run --rm \
   -v "$(pwd)/models:/app/models" \
   -v "$(pwd)/input_to_predict_COLREG:/app/input" \
-  -v "$(pwd)/predictor_logs:/app/predictor_logs" \
-  --entrypoint python \
-  colreg-classifier \
-  src/predictor.py \
-    --file /app/input/recording.wav \
-    --model /app/models/colreg_classifier_best.pth
+  colreg-classifier python src/predictor.py
 ```
 
----
+This classifies every `.wav` file in `input_to_predict_COLREG/`.
 
-## Troubleshooting
+## Train the model
 
-### Image not found
-
-Rebuild the image:
-```bash
-docker build -t colreg-classifier -f Deployment/Dockerfile .
-```
-
-### No horn files
-
-Ensure `audio/horns/*.wav` files are present in the audio directory.
-
-### UI "Cannot connect to API"
-
-Make sure port 5000 is properly mapped:
-```bash
--p 5000:5000
-```
-
-### Port in use
-
-Use alternative ports:
-```bash
--p 5500:5000 -p 8500:8000
-```
-
-### Check GPU
+1. Download `training-audio.zip` from [Releases](https://github.com/Sairanyx/colreg_classifier/releases) and unzip it in the project root. It adds the wind and wave recordings to `audio/noise/background_noise/`.
+2. For the optional seagull phase, put seagull recordings as `.wav` files in `audio/noise/seagulls/`. Without them the phase is skipped.
+3. Start the training:
 
 ```bash
-docker ps
-docker exec -it <container-id> nvidia-smi
+docker run --rm --gpus all \
+  -v "$(pwd)/audio:/app/audio" \
+  -v "$(pwd)/models:/app/models" \
+  -v "$(pwd)/dataset:/app/dataset" \
+  colreg-classifier
 ```
 
----
+Leave out `--gpus all` to train on the CPU, which is slower. The result replaces `models/colreg_classifier_best.pth`, so copy the released model somewhere else first if you want to keep it.
+
+The number of clips is set in `src/data_gen.py`, and the epochs and learning rates in `src/train_colreg_classifier.py`.
+
+### Seagull recordings
+
+We used these recordings from xeno-canto:
+
+| Species | Recordings | Licence |
+|---|---|---|
+| Great Black-backed Gull | [XC1042560](https://xeno-canto.org/1042560), [XC1042673](https://xeno-canto.org/1042673) | CC BY-NC-SA 4.0 |
+| European Herring Gull | [XC1042747](https://xeno-canto.org/1042747), [XC1042748](https://xeno-canto.org/1042748), [XC1042750](https://xeno-canto.org/1042750) | CC BY-NC-SA 4.0 |
+| Lesser Black-backed Gull | [XC734575](https://xeno-canto.org/734575), [XC802720](https://xeno-canto.org/802720) | CC BY-NC-SA 4.0 |
+| Lesser Black-backed Gull | [XC410680](https://xeno-canto.org/410680) | CC BY-NC-ND 4.0 |
+
+## Problems
+
+| Message | What to do |
+|---|---|
+| `No horn files found` | Run the command from the project root, so that `audio/horns/master_blast.wav` is found. |
+| The page cannot reach the API | Check that the command has `-p 5000:5000` and that nothing else uses port 5000. |
+| `Model not found` | Put `colreg_classifier_best.pth` in `models/`. |

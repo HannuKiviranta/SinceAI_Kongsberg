@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  samples:
+    name: Classify the sample sounds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "setuptools<81" -r Deployment/requirements.txt
+      - name: Download the trained model
+        run: curl -fL --create-dirs -o models/colreg_classifier_best.pth https://github.com/${{ github.repository }}/releases/download/v1.0/colreg_classifier_best.pth
+      - name: Check every sample
+        run: |
+          check() {
+            python src/predictor.py --file "input_to_predict_COLREG/$1" | tee out.txt
+            grep -qF "Prediction: $2" out.txt
+          }
+          check 01_starboard_turn.wav "ALTER STARBOARD"
+          check 03_astern.wav "ASTERN PROPULSION"
+          check 04_doubt.wav "DANGER SIGNAL (DOUBT)"
+          check 08_nuc.wav "NOT UNDER COMMAND"
+          check 10_overtake_port.wav "OVERTAKE PORT"
+          check 12_no_signal.wav "NOISE ONLY"
