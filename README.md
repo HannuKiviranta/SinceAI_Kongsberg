@@ -70,21 +70,7 @@ The app is a local demo. Its server runs in debug mode, so do not expose it to t
 
 ## How it works
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'monospace','primaryColor':'#041326','primaryTextColor':'#7dd0ff','primaryBorderColor':'#f5c041','lineColor':'#4ea0c8'}}}%%
-flowchart LR
-  A["Recording<br/>up to 20 s"] --> B["Mel spectrogram<br/>sound as an image"]
-  B --> C["CNN<br/>finds the blasts"]
-  C --> D["GRU<br/>reads their order<br/>and length"]
-  D --> E["Signal and<br/>confidence"]
-  E ~~~ X["........"]
-  classDef hidden fill:none,stroke:none,color:transparent
-  class X hidden
-  classDef step fill:#041326,stroke:#f5c041,color:#7dd0ff
-  classDef out fill:#010711,stroke:#55ff55,color:#55ff55
-  class A,B,C,D step
-  class E out
-```
+![How it works: recording, mel spectrogram, CNN, GRU, signal and confidence](docs/images/how-it-works.svg)
 
 The order of the blasts carries the meaning, so the CNN alone is not enough. The GRU reads the spectrogram from both directions in time. The whole model has about 830,000 parameters and takes a fraction of a second on a laptop CPU.
 
@@ -94,26 +80,7 @@ The order of the blasts carries the meaning, so the CNN alone is not enough. The
 
 There was no labelled dataset, so we made one. A generator builds each signal from a real horn recording, varies the pitch, speed and timing, and mixes in real background noise. Training goes from easy to hard:
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'monospace','primaryColor':'#041326','primaryTextColor':'#7dd0ff','primaryBorderColor':'#f5c041','lineColor':'#4ea0c8'}}}%%
-flowchart LR
-  H["Horn recording"] --> G["Data generator<br/>1,000 clips per class<br/>per phase"]
-  N["Wind, waves,<br/>seagulls"] --> G
-  G --> P1["Phase 1<br/>clean signals"]
-  P1 --> P2["Phase 2<br/>wind and waves"]
-  P2 --> P3["Phase 3, optional<br/>seagulls"]
-  P2 --> M["Released model"]
-  P3 ~~~ X["........"]
-  M ~~~ X
-  classDef hidden fill:none,stroke:none,color:transparent
-  class X hidden
-  classDef data fill:#010711,stroke:#4ea0c8,color:#7dd0ff
-  classDef phase fill:#041326,stroke:#f5c041,color:#f5c041
-  classDef out fill:#010711,stroke:#55ff55,color:#55ff55
-  class H,N,G data
-  class P1,P2,P3 phase
-  class M out
-```
+![Training: recordings, data generator, phase 1, phase 2, optional phase 3, released model](docs/images/training.svg)
 
 To train it yourself, see the [Docker guide](Deployment/docker_instruction.md). The **TRAINING** tab also needs the Docker image, because the training code uses PyTorch 2.1.
 

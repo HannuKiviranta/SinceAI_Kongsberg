@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 270" role="img" aria-label="Horn and noise recordings feed a data generator, then training runs in phases. The released model comes from phase 2."><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="#0b2644"/><stop offset="0.6" stop-color="#041326"/><stop offset="1" stop-color="#020919"/></linearGradient><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ea0c8"/></marker></defs><rect width="1200" height="270" fill="url(#g)"/><rect x="1" y="1" width="1198" height="268" fill="none" stroke="#f5c041" stroke-opacity="0.5" stroke-width="2"/>
+<path d="M230 75H257V115H283" fill="none" stroke="#4ea0c8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M230 195H257V155H283" fill="none" stroke="#4ea0c8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M485 135H538" fill="none" stroke="#4ea0c8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M720 135H773" fill="none" stroke="#4ea0c8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M955 120H982V75H1008" fill="none" stroke="#4ea0c8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M955 150H982V195H1008" fill="none" stroke="#4ea0c8" stroke-width="2" marker-end="url(#a)"/>
+<g font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" text-anchor="middle">
+<rect x="30" y="35" width="200" height="80" fill="#010711" stroke="#4ea0c8" stroke-width="2"/>
+<text x="130.0" y="71" font-size="18" font-weight="700" fill="#7dd0ff">Horn</text>
+<text x="130.0" y="93" font-size="14" fill="#7dd0ff">real recording</text>
+<rect x="30" y="155" width="200" height="80" fill="#010711" stroke="#4ea0c8" stroke-width="2"/>
+<text x="130.0" y="191" font-size="18" font-weight="700" fill="#7dd0ff">Noise</text>
+<text x="130.0" y="213" font-size="14" fill="#7dd0ff">wind, waves, gulls</text>
+<rect x="285" y="80" width="200" height="110" fill="#010711" stroke="#4ea0c8" stroke-width="2"/>
+<text x="385.0" y="121" font-size="18" font-weight="700" fill="#7dd0ff">Generator</text>
+<text x="385.0" y="143" font-size="14" fill="#7dd0ff">1,000 clips per</text>
+<text x="385.0" y="163" font-size="14" fill="#7dd0ff">class and phase</text>
+<rect x="540" y="90" width="180" height="90" fill="#010711" stroke="#f5c041" stroke-width="2"/>
+<text x="630.0" y="131" font-size="18" font-weight="700" fill="#f5c041">Phase 1</text>
+<text x="630.0" y="153" font-size="14" fill="#7dd0ff">clean signals</text>
+<rect x="775" y="90" width="180" height="90" fill="#010711" stroke="#f5c041" stroke-width="2"/>
+<text x="865.0" y="131" font-size="18" font-weight="700" fill="#f5c041">Phase 2</text>
+<text x="865.0" y="153" font-size="14" fill="#7dd0ff">wind and waves</text>
+<rect x="1010" y="35" width="165" height="80" fill="#010711" stroke="#f5c041" stroke-width="2"/>
+<text x="1092.5" y="71" font-size="18" font-weight="700" fill="#f5c041">Phase 3</text>
+<text x="1092.5" y="93" font-size="14" fill="#7dd0ff">gulls, optional</text>
+<rect x="1010" y="155" width="165" height="80" fill="#010711" stroke="#55ff55" stroke-width="2"/>
+<text x="1092.5" y="191" font-size="18" font-weight="700" fill="#55ff55">Model</text>
+<text x="1092.5" y="213" font-size="14" fill="#7dd0ff">released</text></g></svg>

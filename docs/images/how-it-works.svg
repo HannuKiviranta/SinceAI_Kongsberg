@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" role="img" aria-label="Recording, mel spectrogram, CNN, GRU, then the signal and its confidence"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="#0b2644"/><stop offset="0.6" stop-color="#041326"/><stop offset="1" stop-color="#020919"/></linearGradient><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ea0c8"/></marker></defs><rect width="1200" height="170" fill="url(#g)"/><rect x="1" y="1" width="1198" height="168" fill="none" stroke="#f5c041" stroke-opacity="0.5" stroke-width="2"/>
+<path d="M230 85H263" fill="none" stroke="#4ea0c8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M465 85H498" fill="none" stroke="#4ea0c8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M700 85H733" fill="none" stroke="#4ea0c8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M935 85H968" fill="none" stroke="#4ea0c8" stroke-width="2" marker-end="url(#a)"/>
+<g font-family="'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace" text-anchor="middle">
+<rect x="30" y="35" width="200" height="100" fill="#010711" stroke="#f5c041" stroke-width="2"/>
+<text x="130.0" y="81" font-size="18" font-weight="700" fill="#7dd0ff">Recording</text>
+<text x="130.0" y="103" font-size="14" fill="#7dd0ff">up to 20 s</text>
+<rect x="265" y="35" width="200" height="100" fill="#010711" stroke="#f5c041" stroke-width="2"/>
+<text x="365.0" y="81" font-size="18" font-weight="700" fill="#7dd0ff">Mel spectrogram</text>
+<text x="365.0" y="103" font-size="14" fill="#7dd0ff">sound as an image</text>
+<rect x="500" y="35" width="200" height="100" fill="#010711" stroke="#f5c041" stroke-width="2"/>
+<text x="600.0" y="81" font-size="18" font-weight="700" fill="#7dd0ff">CNN</text>
+<text x="600.0" y="103" font-size="14" fill="#7dd0ff">finds the blasts</text>
+<rect x="735" y="35" width="200" height="100" fill="#010711" stroke="#f5c041" stroke-width="2"/>
+<text x="835.0" y="71" font-size="18" font-weight="700" fill="#7dd0ff">GRU</text>
+<text x="835.0" y="93" font-size="14" fill="#7dd0ff">reads order</text>
+<text x="835.0" y="113" font-size="14" fill="#7dd0ff">and length</text>
+<rect x="970" y="35" width="200" height="100" fill="#010711" stroke="#55ff55" stroke-width="2"/>
+<text x="1070.0" y="71" font-size="18" font-weight="700" fill="#55ff55">Result</text>
+<text x="1070.0" y="93" font-size="14" fill="#7dd0ff">signal and</text>
+<text x="1070.0" y="113" font-size="14" fill="#7dd0ff">confidence</text></g></svg>
