@@ -77,6 +77,9 @@ flowchart LR
   B --> C["CNN<br/>finds the blasts"]
   C --> D["GRU<br/>reads their order<br/>and length"]
   D --> E["Signal and<br/>confidence"]
+  E ~~~ X["........"]
+  classDef hidden fill:none,stroke:none,color:transparent
+  class X hidden
   classDef step fill:#041326,stroke:#f5c041,color:#7dd0ff
   classDef out fill:#010711,stroke:#55ff55,color:#55ff55
   class A,B,C,D step
@@ -100,6 +103,10 @@ flowchart LR
   P1 --> P2["Phase 2<br/>wind and waves"]
   P2 --> P3["Phase 3, optional<br/>seagulls"]
   P2 --> M["Released model"]
+  P3 ~~~ X["........"]
+  M ~~~ X
+  classDef hidden fill:none,stroke:none,color:transparent
+  class X hidden
   classDef data fill:#010711,stroke:#4ea0c8,color:#7dd0ff
   classDef phase fill:#041326,stroke:#f5c041,color:#f5c041
   classDef out fill:#010711,stroke:#55ff55,color:#55ff55
