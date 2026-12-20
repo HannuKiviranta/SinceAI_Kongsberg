@@ -58,12 +58,24 @@ function showResults(data) {
     document.getElementById('processingTime').textContent = `${data.processing_time}s`;
     document.getElementById('audioDuration').textContent = `${data.audio_duration}s`;
 
+    // Display spectrogram if available
+    if (data.spectrogram) {
+        const spectrogramContainer = document.getElementById('spectrogramContainer');
+        const spectrogramImage = document.getElementById('spectrogramImage');
+
+        spectrogramImage.src = data.spectrogram;
+        spectrogramContainer.style.display = 'block';
+
+        addLog('✓ Mel spectrogram generated', 'success');
+    }
+
     // Scroll to results
     resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function hideResults() {
     document.getElementById('resultsPanel').style.display = 'none';
+    document.getElementById('spectrogramContainer').style.display = 'none';
 }
 
 function updateSystemStatus(status, text) {
@@ -395,6 +407,7 @@ function clearRecording() {
 
 function setupNavigation() {
     const navTabs = document.querySelectorAll('.nav-tab');
+    const pages = document.querySelectorAll('.page');
 
     navTabs.forEach(tab => {
         tab.addEventListener('click', () => {
@@ -404,11 +417,12 @@ function setupNavigation() {
             navTabs.forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
 
-            // Show target page
-            document.querySelectorAll('.page').forEach(page => {
-                page.style.display = 'none';
-            });
-            document.getElementById(`page-${targetPage}`).style.display = 'block';
+            // Switch visible page via .active class
+            pages.forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(`page-${targetPage}`);
+            if (target) {
+                target.classList.add('active');
+            }
 
             addLog(`→ Switched to ${targetPage.toUpperCase()} module`, 'system');
         });
@@ -423,8 +437,10 @@ function setupTrainingControls() {
     document.getElementById('runFullPipelineBtn').addEventListener('click', runFullPipeline);
     document.getElementById('generateCleanBtn').addEventListener('click', generateCleanData);
     document.getElementById('generateNoisyBtn').addEventListener('click', generateNoisyData);
+    document.getElementById('generateSeagullBtn').addEventListener('click', generateSeagullData);
     document.getElementById('trainModelBtn').addEventListener('click', trainModel);
 }
+
 
 async function runFullPipeline() {
     addTrainingLog('=== STARTING FULL TRAINING PIPELINE ===', 'warning');
@@ -522,6 +538,35 @@ async function generateNoisyData() {
 
         if (data.success) {
             addTrainingLog('✓ Noisy data generation complete!', 'success');
+            if (data.output) {
+                data.output.split('\n').forEach(line => {
+                    if (line.trim()) addTrainingLog(line, 'info');
+                });
+            }
+        } else {
+            addTrainingLog(`ERROR: ${data.error}`, 'error');
+        }
+    } catch (error) {
+        addTrainingLog(`ERROR: ${error.message}`, 'error');
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+async function generateSeagullData() {
+    addTrainingLog('Generating seagull-noise training data.', 'warning');
+    const btn = document.getElementById('generateSeagullBtn');
+    btn.disabled = true;
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/train/generate_seagulls`, {
+            method: 'POST'
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            addTrainingLog('✓ Seagull data generation complete!', 'success');
             if (data.output) {
                 data.output.split('\n').forEach(line => {
                     if (line.trim()) addTrainingLog(line, 'info');
@@ -642,6 +687,24 @@ function initialize() {
     // Check system status
     setTimeout(checkSystemStatus, 500);
 }
+
+// TAB SWITCHING (Classifier / Training / System Info)
+document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        const page = tab.getAttribute('data-page');
+
+        // Hide all pages
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+        // Show selected page
+        const target = document.getElementById(`page-${page}`);
+        if (target) target.classList.add('active');
+
+        // Update tabs
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+    });
+});
 
 // Start application when DOM is ready
 document.addEventListener('DOMContentLoaded', initialize);
